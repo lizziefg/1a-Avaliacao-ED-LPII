@@ -21,10 +21,10 @@ class ListaEncadeada:
     
     def buscar(self,chave):
         atual = self.cabeca
-        while atual is not None and (atual.dado._numero_inscricao != chave and atual.dado.cpf != chave):
+        while atual is not None:
+            if str(atual.dado._numero_inscricao) == chave:
+                return atual.dado
             atual = atual.proximo
-        if atual is not None:
-            return atual.dado
         return None
     
     def remover(self,chave):
@@ -71,6 +71,9 @@ class Candidato(Participante):
         self.cpf = cpf
         self.curso = curso
         self._efetivacao_inscricao = _efetivacao_inscricao
+
+    def __str__(self):
+        return f"Candidato: {self.nome} - Nº de Inscrição: {self._numero_inscricao} - CPF: {self.cpf} - Curso: {self.curso}"
     
     def inscrever(self):
         return f"Inscrição feita com sucesso!\nNúmero da inscrição: {self._numero_inscricao}\nNome: {self.nome}\nCPF: {self.cpf}\nOpção de curso: {self.curso}\nLembre-se de efetivar sua inscrição."
@@ -114,5 +117,8 @@ class Aplicador(Participante):
         super().__init__(nome)
         self.cargo = cargo
     
+    def __str__(self):
+        return f"Aplicador: {self.nome} - Cargo: {self.cargo}"
+
     def get_aplicador(self):
         return f"Nome do aplicador: {self.nome}\nCargo: {self.cargo}"
